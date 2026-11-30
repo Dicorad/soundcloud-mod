@@ -15,6 +15,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
@@ -180,6 +181,7 @@ public final class TelegramExporter {
             if (!TrackTracker.hasTrackData()) {
                 return;
             }
+            showToast(context, "Скачивание...");
             Thread worker = new Thread(new ExportTask(context), "dicorad-export");
             worker.start();
         } catch (Throwable error) {
@@ -197,6 +199,7 @@ public final class TelegramExporter {
             if (!TrackTracker.hasTrackData()) {
                 return;
             }
+            showToast(context, "Скачивание...");
             Thread worker = new Thread(new SaveTask(context), "dicorad-download");
             worker.start();
         } catch (Throwable error) {
@@ -787,7 +790,7 @@ public final class TelegramExporter {
     }
 
     public static void showToast(Context context, String message) {
-        // Intentionally silent: no user-facing technical notifications.
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
     }
 
     public static void showNoDataToast(Context context) {

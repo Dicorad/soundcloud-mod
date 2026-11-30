@@ -3040,10 +3040,10 @@ index e69de29..98c07d5 100644
 +.end method
 diff --git a/smali_classes9/com/dicorad/export/TelegramExporter.smali b/smali_classes9/com/dicorad/export/TelegramExporter.smali
 new file mode 100644
-index e69de29..84fc0c6 100644
+index e69de29..0280a13 100644
 --- /dev/null
 +++ b/smali_classes9/com/dicorad/export/TelegramExporter.smali
-@@ -0,0 +1,4553 @@
+@@ -0,0 +1,4569 @@
 +.class public final Lcom/dicorad/export/TelegramExporter;
 +.super Ljava/lang/Object;
 +.source "TelegramExporter.java"
@@ -5083,6 +5083,10 @@ index e69de29..84fc0c6 100644
 +
 +    .line 183
 +    :cond_10
++    const-string v2, "Скачивание..."
++
++    invoke-static {p0, v2}, Lcom/dicorad/export/TelegramExporter;->showToast(Landroid/content/Context;Ljava/lang/String;)V
++
 +    new-instance v0, Ljava/lang/Thread;
 +
 +    new-instance v1, Lcom/dicorad/export/TelegramExporter$ExportTask;
@@ -7259,6 +7263,10 @@ index e69de29..84fc0c6 100644
 +
 +    .line 200
 +    :cond_10
++    const-string v2, "Скачивание..."
++
++    invoke-static {p0, v2}, Lcom/dicorad/export/TelegramExporter;->showToast(Landroid/content/Context;Ljava/lang/String;)V
++
 +    new-instance v0, Ljava/lang/Thread;
 +
 +    new-instance v1, Lcom/dicorad/export/TelegramExporter$SaveTask;
@@ -7425,9 +7433,17 @@ index e69de29..84fc0c6 100644
 +.end method
 +
 +.method public static showToast(Landroid/content/Context;Ljava/lang/String;)V
-+    .registers 2
++    .registers 3
 +
 +    .line 791
++    const/4 v0, 0x0
++
++    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
++
 +    return-void
 +.end method
 +
