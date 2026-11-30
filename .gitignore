@@ -1,0 +1,65 @@
+# Локальные конфиги и секреты
+config.properties
+*.local.properties
+local.properties
+.env
+.env.*
+!.env.example
+
+# Ключи подписи и сертификаты
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# APK/AAB и артефакты подписи
+*.apk
+*.aab
+*.ap_
+*.apk.idsig
+*.idsig
+*.dex
+
+# Сторонние бинарные инструменты
+*.jar
+*.exe
+
+# Распакованные/original-декомпиляции и промежуточные сборки
+sc_src/
+sc_ui_src/
+java_src_stubs/
+build/
+sign_out/
+signed/
+signed_ui/
+uber_out/
+out/
+dist/
+
+# Кэши, temporary, виртуальные окружения
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-cache/
+*.class
+*.obj
+*.tmp
+*.temp
+*.bak
+*.log
+*.swp
+_*.py
+.DS_Store
+Thumbs.db
+
+# Локальные скриншоты/тестовые медиа
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.wav
