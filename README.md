@@ -67,11 +67,14 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Config config.proper
 Эквивалент вручную:
 
 ```bat
+rd /s /q sc_ui_src\build
 java -jar <apktool.jar> b sc_ui_src -o sc_ui_unsigned.apk
 <zipalign.exe> -p -f 4 sc_ui_unsigned.apk sc_ui_aligned.apk
 java -jar <apksigner.jar> sign --ks <keystore> --ks-key-alias <alias> --ks-pass pass:<storepass> --key-pass pass:<keypass> --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false --min-sdk-version 26 --out SoundCloud_DicoradMod.apk sc_ui_aligned.apk
 adb -s <serial> install -r SoundCloud_DicoradMod.apk
 ```
+
+Удалять `sc_ui_src\build` перед сборкой обязательно: иначе apktool может переиспользовать устаревший `resources.zip` и вернуть старые layout-ы (например, `GET PRO` вместо Telegram-ссылки).
 
 Для диагностики:
 

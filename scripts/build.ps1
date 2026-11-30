@@ -53,6 +53,10 @@ Write-Host "[1/4] Применение конфига к $tree"
 if ($LASTEXITCODE -ne 0) { throw "apply_config.py завершился с кодом $LASTEXITCODE" }
 
 Write-Host "[2/4] Сборка apktool"
+$buildCache = Join-Path $tree "build"
+if (Test-Path -LiteralPath $buildCache) {
+    Remove-Item -LiteralPath $buildCache -Recurse -Force
+}
 & java -jar $apktool b $tree -o $unsigned
 if ($LASTEXITCODE -ne 0) { throw "apktool завершился с кодом $LASTEXITCODE" }
 
