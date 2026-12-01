@@ -42,7 +42,7 @@ $keyPass = Assert-Value "keystore_keypass"
 
 $unsigned = Join-Path $root "sc_ui_unsigned.apk"
 $aligned = Join-Path $root "sc_ui_aligned.apk"
-$signed = Join-Path $root "SoundCloud_DicoradMod.apk"
+$signed = Join-Path $root "SoundCloud_mod.apk"
 
 if (-not (Test-Path -LiteralPath $tree -PathType Container)) {
     throw "Не найдено дерево исходников: $tree"
