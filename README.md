@@ -9,7 +9,7 @@
 ## Что есть в моде
 
 - **Антиреклама и минимализм.** Хуки в `PromotedPlayerAdsController`, `PromotedQueueStartAdsController` и навигационных целях `GoNavigationTarget`, `GoPlusNavigationTarget`, `ProUnlimitedNavigationTarget` убирают рекламные/апселл-элементы. В layout-файлах скрыты баннеры Go/GoPlus/Pro.
-- **Экспорт текущего трека.** Кнопка в плеере открывает диалог `EXPORT TRACK` с действиями `TELEGRAM` и `DOWNLOADS`. Логика в `com.dicorad.export`: `TrackTracker` отслеживает активный трек, `TelegramExporter` получает MP3/HLS, исправляет заголовок длительности MP3, передаёт файл через `FileProvider` (`com.soundcloud.android.fileprovider`) или сохраняет в коллекцию Downloads MediaStore (`SoundCloud_Mod`). При старте скачивания показывается Toast `Скачивание...`.
+- **Track export.** A player button opens the `EXPORT TRACK` dialog, where you can choose how to save the current track: **TELEGRAM** or **DOWNLOADS**. The export logic lives in `com.dicorad.export`: `TrackTracker` detects the active track, and `TelegramExporter` fetches the MP3/HLS source, fixes the MP3 duration header when needed, then either shares the file through `FileProvider` (`com.soundcloud.android.fileprovider`) for Telegram/export intents, or saves it locally to the MediaStore Downloads collection (`SoundCloud_Mod`). A `Скачивание...` toast is shown when the download starts.
 - **Настройки плеера.** `ModSettingsDialog` + `ModPrefs`: настройки воспроизведения, таймер сна и визуальные опции (по текущему патчу).
 - **Правки UI.** Пункт MOD в навигации, кастомный splash, бейдж битрейта, правки banner/title layout-ов.
 
