@@ -11,7 +11,7 @@
 - **Антиреклама и минимализм.** Хуки в `PromotedPlayerAdsController`, `PromotedQueueStartAdsController` и навигационных целях `GoNavigationTarget`, `GoPlusNavigationTarget`, `ProUnlimitedNavigationTarget` убирают рекламные/апселл-элементы. В layout-файлах скрыты баннеры Go/GoPlus/Pro.
 - **Экспорт текущего трека.** Кнопка в плеере открывает диалог `EXPORT TRACK` с действиями `TELEGRAM` и `DOWNLOADS`. Логика в `com.dicorad.export`: `TrackTracker` отслеживает активный трек, `TelegramExporter` получает MP3/HLS, исправляет заголовок длительности MP3, передаёт файл через `FileProvider` (`com.soundcloud.android.fileprovider`) или сохраняет в `MediaStore.Downloads/SoundCloud_Mod`. При старте скачивания показывается Toast `Скачивание...`.
 - **Настройки плеера.** `ModSettingsDialog` + `ModPrefs`: настройки воспроизведения, таймер сна и визуальные опции (по текущему патчу).
-- **Правки UI.** Пункт MOD в навигации, кастомный splash, бейдж битрейта, Telegram-ссылка `t.me/Dicorad_cpp` в banner-layout.
+- **Правки UI.** Пункт MOD в навигации, кастомный splash, бейдж битрейта, правки banner/title layout-ов.
 
 ## Состав репозитория
 
@@ -50,13 +50,13 @@ copy assets\dicorad_splash_branding.png sc_ui_src\res\drawable-nodpi\
 copy config.example.properties config.properties
 ```
 
-Заполните `config.properties` локальными значениями (ключи upstream, Telegram-канал, пути к инструментам, keystore, alias/pass, serial устройства). Файл `config.properties` в git не коммитится.
+Заполните `config.properties` локальными значениями (ключи upstream, пути к инструментам, keystore, alias/pass, serial устройства). Файл `config.properties` в git не коммитится.
 
 ```bat
 python scripts\apply_config.py --tree sc_ui_src --config config.properties
 ```
 
-Скрипт подставляет значения в `res/values/strings.xml` и `AndroidManifest.xml`, обновляет Telegram-ссылку и удаляет `<root-path .../>` из `res/xml/file_paths.xml`.
+Скрипт подставляет значения в `res/values/strings.xml` и `AndroidManifest.xml`, обновляет настроенные ссылки и удаляет `<root-path .../>` из `res/xml/file_paths.xml`.
 
 ## Сборка и установка
 
